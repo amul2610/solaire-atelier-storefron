@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Order Tracking | SOLAIRE ATELIER</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-page="contact">
+  <div id="site-header-mount"></div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="space-y-4">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold">Concierge</p>
+        <h1 class="font-serif text-4xl font-medium">Contact Solaire Atelier</h1>
+        <p class="text-xs text-[#1C1917]/75 leading-relaxed">Questions about sizing, custom gifting, or an order? Our concierge responds within 24 business hours.</p>
+        <div class="text-xs space-y-1.5 pt-2">
+          <p><strong>Email:</strong> atelier@solairejewels.in</p>
+          <p><strong>Hours:</strong> Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); showToast('Message received! Our concierge will reply shortly.'); this.reset();" class="bg-white border border-[#EFE9DF] p-6 space-y-3 text-xs">
+        <input type="text" required placeholder="Your Name" class="w-full border border-[#EFE9DF] px-3 py-2.5" />
+        <input type="email" required placeholder="Your Email" class="w-full border border-[#EFE9DF] px-3 py-2.5" />
+        <textarea required rows="4" placeholder="How can we help?" class="w-full border border-[#EFE9DF] px-3 py-2.5"></textarea>
+        <button type="submit" class="w-full bg-[#1C1917] text-white hover:bg-[#B8925A] py-3 uppercase tracking-widest font-semibold transition">Send Message</button>
+      </form>
+    </div>
+
+    <section id="track" class="bg-white border border-[#EFE9DF] p-6 sm:p-8 space-y-4">
+      <h2 class="font-serif text-3xl font-medium">Track Your Order</h2>
+      <div class="flex gap-2 max-w-md text-xs">
+        <input id="trk-id" type="text" placeholder="Order ID (e.g. SOL-123456)" class="flex-1 border border-[#EFE9DF] px-3 py-2.5" />
+        <button type="button" onclick="lookupOrder()" class="bg-[#1C1917] text-white px-5 py-2.5 uppercase tracking-wider font-semibold hover:bg-[#B8925A] transition">Check</button>
+      </div>
+      <div id="trk-out" class="text-xs text-[#1C1917]/75"></div>
+    </section>
+
+    <section id="policies" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+      <div class="bg-[#EFE9DF]/45 border border-[#EFE9DF] p-6 space-y-2">
+        <h3 class="font-serif text-2xl font-medium">Shipping Policy</h3>
+        <p>Dispatched within 1–2 business days across India. Delivery takes 3–7 business days. Free shipping on orders above ₹1,999; ₹99 flat fee below ₹1,999.</p>
+      </div>
+      <div class="bg-[#EFE9DF]/45 border border-[#EFE9DF] p-6 space-y-2">
+        <h3 class="font-serif text-2xl font-medium">Returns &amp; Exchanges</h3>
+        <p>7-day return or exchange on unused pieces in original packaging. Damaged-on-arrival items are replaced free of charge with an unboxing photo/clip.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script>
+    function lookupOrder() {
+      const id = (document.getElementById('trk-id').value || '').trim();
+      const found = solaireState.orders.find(o => o.id === id);
+      const out = document.getElementById('trk-out');
+      out.innerHTML = found
+        ? `<p class="font-semibold text-emerald-700">${escapeHtml(found.id)} — ${escapeHtml(found.status)} (${found.date}) · ${formatINR(found.total)} via ${escapeHtml(found.payment)}</p>`
+        : '<p>No matching demo order found in this browser yet. Place an order from your shopping bag to test tracking.</p>';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const ord = new URLSearchParams(window.location.search).get('order');
+      if (ord) { document.getElementById('trk-id').value = ord; lookupOrder(); }
+    });
+  </script>
+</body>
+</html>

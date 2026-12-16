@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections | SOLAIRE ATELIER</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-page="collections">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="bg-[#EFE9DF]/55 border-b border-[#EFE9DF] py-12 px-4 text-center">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold mb-1.5">Solaire Atelier Catalogue</p>
+      <h1 id="shop-heading" class="font-serif text-4xl sm:text-5xl font-medium">All Collections</h1>
+      <p id="shop-count" class="text-xs text-[#1C1917]/70 mt-2"></p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="bg-white border border-[#EFE9DF] p-4 mb-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-[#1C1917]/60 mb-1">Category</label>
+          <select id="flt-cat" onchange="applyFilters()" class="w-full border border-[#EFE9DF] px-2.5 py-2 bg-[#FAF7F2]">
+            <option value="all">All Categories</option>
+            <option value="Necklaces">Necklaces</option>
+            <option value="Earrings">Earrings</option>
+            <option value="Rings">Rings</option>
+            <option value="Bracelets">Bracelets</option>
+            <option value="Bangles / Kadas">Bangles / Kadas</option>
+            <option value="Ear Cuffs">Ear Cuffs</option>
+            <option value="Jewellery Sets">Jewellery Sets</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-[#1C1917]/60 mb-1">Material</label>
+          <select id="flt-mat" onchange="applyFilters()" class="w-full border border-[#EFE9DF] px-2.5 py-2 bg-[#FAF7F2]">
+            <option value="all">All Materials</option>
+            <option value="316L Stainless Steel">316L Stainless Steel</option>
+            <option value="316L Stainless Steel &amp; CZ">316L Stainless Steel &amp; CZ</option>
+            <option value="316L Steel &amp; Freshwater Pearl">316L Steel &amp; Freshwater Pearl</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-[#1C1917]/60 mb-1">Max Price: <span id="flt-price-lbl">₹2,000</span></label>
+          <input id="flt-price" type="range" min="600" max="2000" step="100" value="2000" oninput="applyFilters()" class="w-full accent-[#B8925A]" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-[#1C1917]/60 mb-1">Sort By</label>
+          <select id="flt-sort" onchange="applyFilters()" class="w-full border border-[#EFE9DF] px-2.5 py-2 bg-[#FAF7F2]">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="shop-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script>
+    function applyFilters() {
+      const cat = document.getElementById('flt-cat').value;
+      const mat = document.getElementById('flt-mat').value;
+      const maxP = Number(document.getElementById('flt-price').value);
+      const sort = document.getElementById('flt-sort').value;
+      document.getElementById('flt-price-lbl').textContent = formatINR(maxP);
+
+      const urlFilter = new URLSearchParams(window.location.search).get('filter');
+      let list = [...SOLAIRE_PRODUCTS];
+      if (urlFilter === 'new') list = list.filter(p => p.isNew);
+      if (urlFilter === 'bestsellers') list = list.filter(p => p.isBestseller);
+      if (cat !== 'all') list = list.filter(p => p.category === cat);
+      if (mat !== 'all') list = list.filter(p => p.material === mat);
+      list = list.filter(p => p.price <= maxP);
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'alpha') list.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById('shop-count').textContent = `${list.length} piece${list.length === 1 ? '' : 's'} shown`;
+      document.getElementById('shop-grid').innerHTML = list.length
+        ? list.map(renderProductCard).join('')
+        : '<p class="col-span-full text-center py-12 text-sm text-[#1C1917]/65">No pieces match these filters.</p>';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('cat');
+      const fltParam = params.get('filter');
+      if (catParam) {
+        document.getElementById('flt-cat').value = catParam;
+        document.getElementById('shop-heading').textContent = catParam;
+      } else if (fltParam === 'new') {
+        document.getElementById('shop-heading').textContent = 'New Atelier Arrivals';
+      } else if (fltParam === 'bestsellers') {
+        document.getElementById('shop-heading').textContent = 'Signature Bestsellers';
+      }
+      applyFilters();
+    });
+    window.onWishlistUpdated = applyFilters;
+  </script>
+</body>
+</html>

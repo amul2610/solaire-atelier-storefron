@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAIRE ATELIER | Sun-Kissed Craft, Modern Form</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-page="home">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- 1. ANIMATED EDITORIAL HERO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#EFE9DF]/60 border border-[#EFE9DF] p-6 sm:p-10 lg:p-14">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="hero-stagger-1 text-[11px] uppercase tracking-[0.28em] text-[#B8925A] font-semibold">Atelier Collection 2026</p>
+          <h1 class="hero-stagger-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.05]">
+            Sculpted Gold,<br /><em class="italic font-normal text-[#B8925A]">Made to Live In.</em>
+          </h1>
+          <p class="hero-stagger-3 text-sm text-[#1C1917]/75 leading-relaxed max-w-md">
+            Thoughtfully proportioned 316L stainless steel and freshwater pearl silhouettes—crafted for unhurried mornings, long workdays, and candlelit evenings.
+          </p>
+          <div class="hero-stagger-4 flex flex-wrap gap-3 pt-2">
+            <a href="collections.html" class="bg-[#1C1917] text-white hover:bg-[#B8925A] px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold transition">Explore Collections</a>
+            <a href="lookbook.html" class="border border-[#1C1917] hover:bg-[#1C1917] hover:text-white px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold transition">View Lookbook</a>
+          </div>
+        </div>
+        <div class="lg:col-span-7 relative">
+          <div class="aspect-[16/10] overflow-hidden border border-[#EFE9DF]">
+            <img src="images/hero.jpg" alt="Solaire Atelier editorial model" class="hero-img-reveal w-full h-full object-cover" />
+          </div>
+          <!-- Interactive Floating Hotspot Card -->
+          <a href="product.html?id=lumiere-layered-trio" class="float-badge hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-xs border border-[#EFE9DF] p-3.5 shadow-xl absolute -bottom-5 left-6 max-w-xs hover:border-[#B8925A] transition">
+            <img src="images/necklace.jpg" alt="Lumière Layered Trio" class="w-12 h-12 object-cover" />
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-[#B8925A]">Shop The Hero Look</p>
+              <p class="text-xs font-medium">Lumière Layered Trio · ₹1,299</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DUAL-TRACK MARQUEE -->
+    <section class="bg-[#1C1917] text-[#FAF7F2] py-3 overflow-hidden">
+      <div class="animate-marquee text-[11px] uppercase tracking-[0.24em] whitespace-nowrap">
+        <span class="mx-6">316L Surgical-Grade Steel</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">18k Champagne Gold PVD</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">Freshwater Pearls</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">Complimentary Gift Boxes</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">316L Surgical-Grade Steel</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">18k Champagne Gold PVD</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">Freshwater Pearls</span><span class="text-[#B8925A]">✦</span>
+        <span class="mx-6">Complimentary Gift Boxes</span><span class="text-[#B8925A]">✦</span>
+      </div>
+    </section>
+
+    <!-- 3. ALL 8 CONNECTED CATEGORIES -->
+    <section class="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold mb-1.5">By Silhouette</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium">Shop By Category</h2>
+        </div>
+        <a href="collections.html" class="text-xs uppercase tracking-widest border-b border-[#1C1917] pb-0.5 hover:text-[#B8925A] hover:border-[#B8925A] transition self-start">View All Pieces</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <a href="collections.html?cat=Necklaces" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/necklace.jpg" alt="Necklaces" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Necklaces</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="collections.html?cat=Earrings" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/earrings.jpg" alt="Earrings" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Earrings</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="collections.html?cat=Rings" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/ring.jpg" alt="Rings" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Rings</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="collections.html?cat=Bracelets" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/bracelet.jpg" alt="Bracelets" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Bracelets</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="collections.html?cat=Bangles%20%2F%20Kadas" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/kada.jpg" alt="Bangles and Kadas" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Bangles / Kadas</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="collections.html?cat=Ear%20Cuffs" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/earcuff.jpg" alt="Ear Cuffs" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Ear Cuffs</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="collections.html?cat=Jewellery%20Sets" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/set.jpg" alt="Jewellery Sets" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Jewellery Sets</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+        <a href="gifting.html" class="atelier-card bg-white border border-[#EFE9DF] overflow-hidden"><div class="aspect-square overflow-hidden"><img src="images/giftbox.jpg" alt="Gift Studio" class="img-primary w-full h-full object-cover" /></div><div class="p-4 flex justify-between items-center"><span class="font-serif text-xl">Gift Studio</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#B8925A]"></i></div></a>
+      </div>
+    </section>
+
+    <!-- 4. NEW ARRIVALS -->
+    <section class="reveal bg-[#EFE9DF]/45 py-16 border-y border-[#EFE9DF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-10">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold mb-1.5">Just Landed</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium">New Atelier Arrivals</h2>
+          </div>
+          <a href="collections.html?filter=new" class="border border-[#1C1917] px-5 py-2.5 text-xs uppercase tracking-widest hover:bg-[#1C1917] hover:text-white transition">Shop New</a>
+        </div>
+        <div id="home-new-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE LOOKBOOK HOTSPOT PREVIEW -->
+    <section class="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-[#EFE9DF] p-6 sm:p-10">
+        <div class="lg:col-span-6 relative overflow-hidden border border-[#EFE9DF]">
+          <img src="images/hero.jpg" alt="Interactive Lookbook" class="w-full aspect-[4/3] object-cover" />
+          <!-- Hotspot 1: Earrings -->
+          <a href="product.html?id=maris-pearl-drops" title="Maris Pearl Drop Huggies" class="absolute top-[40%] left-[44%] w-5 h-5 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group">
+            <span class="hotspot-ring absolute w-full h-full rounded-full bg-[#B8925A]"></span>
+            <span class="relative w-3 h-3 rounded-full bg-white border-2 border-[#B8925A]"></span>
+          </a>
+          <!-- Hotspot 2: Necklace -->
+          <a href="product.html?id=lumiere-layered-trio" title="Lumière Layered Trio" class="absolute top-[74%] left-[51%] w-5 h-5 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group">
+            <span class="hotspot-ring absolute w-full h-full rounded-full bg-[#B8925A]"></span>
+            <span class="relative w-3 h-3 rounded-full bg-white border-2 border-[#B8925A]"></span>
+          </a>
+        </div>
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold">Interactive Lookbook</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium">Tap the Hotspots. Shop the Silhouette.</h2>
+          <p class="text-sm text-[#1C1917]/75 leading-relaxed">Click any glowing gold pin on the editorial portrait to jump straight to that piece, or explore our full curated Lookbook &amp; Styling Studio.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="lookbook.html" class="bg-[#1C1917] text-white hover:bg-[#B8925A] px-6 py-3 text-xs uppercase tracking-widest font-semibold transition">Open Lookbook Studio</a>
+            <a href="gifting.html" class="border border-[#1C1917] px-6 py-3 text-xs uppercase tracking-widest font-semibold hover:bg-[#EFE9DF] transition">Build a Gift Box</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BESTSELLERS -->
+    <section class="reveal bg-white py-16 border-y border-[#EFE9DF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-10">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold mb-1.5">Most Loved</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium">Signature Bestsellers</h2>
+          </div>
+          <a href="collections.html?filter=bestsellers" class="border border-[#1C1917] px-5 py-2.5 text-xs uppercase tracking-widest hover:bg-[#1C1917] hover:text-white transition">View Bestsellers</a>
+        </div>
+        <div id="home-best-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 7. ATELIER STORY -->
+    <section class="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 overflow-hidden border border-[#EFE9DF]">
+        <img src="images/story.jpg" alt="Solaire Atelier Bench" class="w-full object-cover hover:scale-105 transition duration-700" />
+      </div>
+      <div class="lg:col-span-6 space-y-5">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold">The Solaire Philosophy</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium">Sun-Kissed Craft, Zero Ceremony.</h2>
+        <p class="text-sm text-[#1C1917]/75 leading-relaxed">
+          Solaire Atelier pairs low-carbon 316L stainless steel cores with warm champagne-gold PVD finishing and freshwater pearls—so your favourite pieces move seamlessly from morning espresso to evening celebrations.
+        </p>
+        <a href="story.html" class="inline-block border border-[#1C1917] px-7 py-3 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#1C1917] hover:text-white transition">Discover Our Story</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('home-new-grid').innerHTML = SOLAIRE_PRODUCTS.filter(p => p.isNew).slice(0, 4).map(renderProductCard).join('');
+      document.getElementById('home-best-grid').innerHTML = SOLAIRE_PRODUCTS.filter(p => p.isBestseller).slice(0, 4).map(renderProductCard).join('');
+      if (window.lucide) lucide.createIcons();
+    });
+    window.onWishlistUpdated = () => {
+      document.getElementById('home-new-grid').innerHTML = SOLAIRE_PRODUCTS.filter(p => p.isNew).slice(0, 4).map(renderProductCard).join('');
+      document.getElementById('home-best-grid').innerHTML = SOLAIRE_PRODUCTS.filter(p => p.isBestseller).slice(0, 4).map(renderProductCard).join('');
+      if (window.lucide) lucide.createIcons();
+    };
+  </script>
+</body>
+</html>

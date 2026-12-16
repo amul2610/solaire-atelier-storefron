@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift Studio | SOLAIRE ATELIER</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-page="gifting">
+  <div id="site-header-mount"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#B8925A] font-semibold">The Gift Studio</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium">Build Your Keepsake Box</h1>
+      <p class="text-sm text-[#1C1917]/75">Pick 2 or more pieces below to unlock an automatic 10% bundle saving, ribboned packaging, and a handwritten note card.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#EFE9DF]/50 border border-[#EFE9DF] p-6 sm:p-8 items-start">
+      <div id="gift-picker-grid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      <div class="lg:col-span-5 bg-white border border-[#EFE9DF] p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="images/giftbox.jpg" alt="Solaire Gift Box" class="w-16 h-16 object-cover border border-[#EFE9DF]" />
+          <div>
+            <h2 class="font-serif text-2xl font-medium">Your Custom Box</h2>
+            <p class="text-xs text-[#1C1917]/65">10% off automatically on 2+ pieces</p>
+          </div>
+        </div>
+        <div id="gift-summary-list" class="space-y-2 border-y border-[#EFE9DF] py-3 text-xs"></div>
+        <div id="gift-totals" class="space-y-1 text-xs"></div>
+        <textarea id="gift-note-input" rows="2" placeholder="Write your complimentary gift message..." class="w-full border border-[#EFE9DF] px-3 py-2 text-xs"></textarea>
+        <button type="button" onclick="addCustomBox()" class="w-full bg-[#1C1917] text-white hover:bg-[#B8925A] py-3 text-xs uppercase tracking-widest font-semibold transition">Add Gift Box to Bag</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script>
+    let boxIds = ["aurelia-bloom-pendant", "maris-pearl-drops"];
+    function toggleBoxPiece(id) {
+      const i = boxIds.indexOf(id);
+      if (i >= 0) boxIds.splice(i, 1); else boxIds.push(id);
+      renderGiftBuilder();
+    }
+    function addCustomBox() {
+      if (!boxIds.length) { showToast('Select at least 1 piece'); return; }
+      const note = document.getElementById('gift-note-input').value.trim();
+      const disc = boxIds.length >= 2;
+      boxIds.forEach(id => {
+        const p = SOLAIRE_PRODUCTS.find(x => x.id === id);
+        if (p) addToCart(p.id, note ? 'Gift Box + Note' : 'Gift Box', 1, disc ? Math.round(p.price * 0.90) : p.price, 'Gift Box');
+      });
+    }
+    function renderGiftBuilder() {
+      document.getElementById('gift-picker-grid').innerHTML = SOLAIRE_PRODUCTS.slice(0, 6).map(p => {
+        const chosen = boxIds.includes(p.id);
+        return `
+          <button type="button" onclick="toggleBoxPiece('${p.id}')" class="bg-white border p-2.5 text-left transition ${chosen ? 'border-[#B8925A] ring-1 ring-[#B8925A]' : 'border-[#EFE9DF] hover:border-[#B8925A]/50'}">
+            <img src="${p.images[0]}" alt="${escapeHtml(p.name)}" class="w-full aspect-square object-cover mb-2" />
+            <p class="text-xs font-medium truncate">${escapeHtml(p.name)}</p>
+            <div class="flex justify-between mt-1 text-xs">
+              <span class="font-semibold">${formatINR(p.price)}</span>
+              <span class="${chosen ? 'text-[#B8925A] font-semibold' : 'text-[#1C1917]/50'}">${chosen ? 'Selected ✓' : '+ Add'}</span>
+            </div>
+          </button>`;
+      }).join('');
+      const listEl = document.getElementById('gift-summary-list');
+      let raw = 0;
+      listEl.innerHTML = boxIds.length ? boxIds.map(id => {
+        const p = SOLAIRE_PRODUCTS.find(x => x.id === id);
+        if (!p) return '';
+        raw += p.price;
+        return `<div class="flex justify-between"><span>${escapeHtml(p.name)}</span><span>${formatINR(p.price)}</span></div>`;
+      }).join('') : '<p class="text-[#1C1917]/55">Pick 2+ pieces to unlock 10% savings.</p>';
+      const save = boxIds.length >= 2 ? Math.round(raw * 0.10) : 0;
+      document.getElementById('gift-totals').innerHTML = `
+        ${save > 0 ? `<div class="flex justify-between text-emerald-700"><span>10% Bundle Savings</span><span>-${formatINR(save)}</span></div>` : ''}
+        <div class="flex justify-between text-sm font-semibold pt-1"><span>Box Total</span><span>${formatINR(raw - save)}</span></div>`;
+    }
+    document.addEventListener('DOMContentLoaded', renderGiftBuilder);
+  </script>
+</body>
+</html>
